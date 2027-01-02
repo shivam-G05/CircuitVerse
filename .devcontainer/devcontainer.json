@@ -3,6 +3,7 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "web",
   "workspaceFolder": "/workspaces/CircuitVerse",
+  "remoteUser": "dev",
   "shutdownAction": "stopCompose",
   "hostRequirements": {
     "cpus": 4
@@ -28,10 +29,10 @@
       "label": "Application",
       "onAutoForward": "notify"
     },
-    "mailcatcher:8025": {
+    "8025": {
       "label": "Mailpit",
       "onAutoForward": "silent"
     }
   },
-  "forwardPorts": [3000, "mailcatcher:8025"]
+  "forwardPorts": [3000, 8025]
 }

@@ -20,8 +20,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
-      mailcatcher:
-        condition: service_started
+    # Mailpit shares this container's network, so "mailcatcher" is localhost here.
+    extra_hosts:
+      - "mailcatcher:127.0.0.1"
     environment:
       REDIS_URL: "redis://redis:6379/0"
       CIRCUITVERSE_USE_SOLR: "false"
@@ -45,9 +46,8 @@ services:
     # Mailpit binary is ~20MB; service name keeps
     # config/environments/development.rb address "mailcatcher" working.
     image: axllent/mailpit
-    expose:
-      - "8025"
-      - "1025"
+    # Codespaces can only forward ports of the web container, so run in its network.
+    network_mode: "service:web"
 volumes:
   postgres-data:
   bundle-cache:

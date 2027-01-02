@@ -19,3 +19,12 @@ RUN ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
   && npm install -g yarn \
   && gem install bundler -v 4.0.10 --no-document \
   && node --version && yarn --version && bundler --version
+
+# System libraries for the headless browser that spec/system uses.
+RUN npx -y playwright@1.55.1 install-deps chromium \
+  && rm -rf /var/lib/apt/lists/*
+
+# Non-root user; on Linux, Dev Containers changes its UID/GID to match the host user.
+RUN useradd --create-home --uid 1000 --shell /bin/bash dev \
+  && mkdir -p /usr/local/share/yarn-cache \
+  && chown -R dev:dev /usr/local/bundle /usr/local/share/yarn-cache

@@ -12,6 +12,7 @@ command -v bundler >/dev/null || gem install bundler --no-document
 bundle config set without 'production'
 bundle install --jobs "$(nproc)"
 yarn install --frozen-lockfile
+yarn playwright install chromium-headless-shell
 
 bundle exec rails db:prepare
 RAILS_ENV="test" bundle exec rails db:prepare
