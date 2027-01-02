@@ -24,7 +24,9 @@ RUN ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 RUN npx -y playwright@1.55.1 install-deps chromium \
   && rm -rf /var/lib/apt/lists/*
 
-# Non-root user; on Linux, Dev Containers changes its UID/GID to match the host user.
+# Non-root user; on Linux, Dev Containers changes its UID/GID to match the host user,
+# so the gem and Yarn folders must be writable for any UID.
 RUN useradd --create-home --uid 1000 --shell /bin/bash dev \
   && mkdir -p /usr/local/share/yarn-cache \
-  && chown -R dev:dev /usr/local/bundle /usr/local/share/yarn-cache
+  && chown -R dev:dev /usr/local/bundle /usr/local/share/yarn-cache \
+  && find /usr/local/bundle /usr/local/share/yarn-cache -type d -exec chmod 1777 {} +
